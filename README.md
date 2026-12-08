@@ -21,6 +21,32 @@ npm run check  # проверка синтаксиса
 Android Chrome: меню → «Установить приложение». iPhone Safari: «Поделиться» → «На экран Домой».
 Дальше работает офлайн. После изменения файлов увеличьте `VERSION` в `sw.js`.
 
+## Приложение для Windows (.exe)
+
+Тот же код, что и на сайте, в оболочке Electron (`electron/`). Работает офлайн, обновляется само.
+
+```powershell
+npm install
+npm run desktop   # запуск окна для разработки
+npm run dist      # установщик в папке release
+```
+
+**Выпуск новой версии** (GitHub Actions соберёт установщик и выложит в Releases):
+
+```powershell
+git add .
+git commit -m "Что изменилось"
+git push
+git tag v0.2.0
+git push origin v0.2.0
+```
+
+Номер из тега подставляется в версию приложения автоматически. Установленные копии при запуске находят новый релиз, качают его и предлагают перезапуститься.
+
+Windows SmartScreen может показать «неизвестный издатель» (нет платной подписи кода): «Подробнее» → «Выполнить в любом случае».
+
+**Сайт (GitHub Pages):** Settings → Pages → Source: Deploy from a branch → `main` / root. Обычный `git push` обновляет сайт, `.exe` обновляется только через тег.
+
 ## Структура
 
 - `src/fft.js` — FFT и окно Ханна
@@ -35,6 +61,7 @@ Android Chrome: меню → «Установить приложение». iPho
 - `src/render.js` — отрисовка спектрограммы, осей, графика среднего спектра
 - `src/main.js` — интерфейс
 - `sw.js`, `manifest.webmanifest`, `icons/` — PWA
+- `electron/` — оболочка для .exe (`main.cjs`, `updater.cjs`), `.github/workflows/release.yml` — сборка релиза
 - `tests/` — тесты (`node --test`)
 
 ## Дальше
@@ -43,5 +70,5 @@ Android Chrome: меню → «Установить приложение». iPho
 
 - Пересчёт спектра в выбранном окне при сильном зуме (сейчас для длинных файлов кадры прореживаются)
 - Сравнение двух файлов, экспорт PNG, пик-холд, громкость/клиппинг
-- GitHub Pages / PWA, затем Tauri или Electron (.exe), Capacitor (.apk)
+- Capacitor (.apk)
 - Определение частоты дискретизации для M4A/AAC

@@ -7,6 +7,56 @@
   "scripts": {
     "start": "npx --yes serve .",
     "test": "node --test",
-    "check": "node --check src/fft.js && node --check src/spectrogram.js && node --check src/analysis.js && node --check src/audio.js && node --check src/viewmath.js && node --check src/render.js && node --check src/main.js && node --check src/i18n.js && node --check src/instruments.js && node --check src/profile.js && node --check src/exporter.js && node --check sw.js"
+    "check": "node --check src/fft.js && node --check src/spectrogram.js && node --check src/analysis.js && node --check src/audio.js && node --check src/viewmath.js && node --check src/render.js && node --check src/main.js && node --check src/i18n.js && node --check src/instruments.js && node --check src/profile.js && node --check src/exporter.js && node --check electron/main.cjs && node --check electron/updater.cjs && node --check sw.js",
+    "desktop": "electron .",
+    "dist": "electron-builder --win --x64 --publish never"
+  },
+  "main": "electron/main.cjs",
+  "devDependencies": {
+    "electron": "^42.3.2",
+    "electron-builder": "^26.0.0"
+  },
+  "author": "Typhorsyx",
+  "dependencies": {
+    "electron-updater": "^6.3.0"
+  },
+  "build": {
+    "appId": "com.typhorsyx.spectra",
+    "productName": "Spectra",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "index.html",
+      "styles.css",
+      "manifest.webmanifest",
+      "src/**/*",
+      "icons/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icons/icon-512.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Typhorsyx",
+        "repo": "spectra"
+      }
+    ]
   }
 }
