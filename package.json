@@ -1,0 +1,12 @@
+{
+  "name": "spectra",
+  "version": "0.1.0",
+  "description": "Анализатор спектра аудио: спектрограмма, зум, проверка среза частот",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "npx --yes serve .",
+    "test": "node --test",
+    "check": "node --check src/fft.js && node --check src/spectrogram.js && node --check src/analysis.js && node --check src/audio.js && node --check src/viewmath.js && node --check src/render.js && node --check src/main.js"
+  }
+}

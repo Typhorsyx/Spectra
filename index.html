@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spectra</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <button id="open" class="primary">Открыть</button>
+    <input id="file" type="file" accept="audio/*,.flac,.m4a,.opus,.ogg,.wav,.mp3" hidden>
+    <label>FFT
+      <select id="fft">
+        <option value="1024">1024</option>
+        <option value="2048" selected>2048</option>
+        <option value="4096">4096</option>
+        <option value="8192">8192</option>
+      </select>
+    </label>
+    <label>Канал
+      <select id="channel">
+        <option value="mix" selected>Микс</option>
+        <option value="0">Левый</option>
+        <option value="1">Правый</option>
+      </select>
+    </label>
+    <label>Диапазон
+      <select id="floor">
+        <option value="-80">80 дБ</option>
+        <option value="-100" selected>100 дБ</option>
+        <option value="-120">120 дБ</option>
+      </select>
+    </label>
+    <button id="reset">Сбросить масштаб</button>
+    <progress id="progress" max="1" value="0" hidden></progress>
+    <span id="hover" class="hover"></span>
+  </header>
+
+  <main>
+    <canvas id="spec"></canvas>
+    <aside>
+      <section>
+        <h2 id="verdict" data-level="">Файл не загружен</h2>
+        <p id="hint">Здесь появится вывод о срезе частот.</p>
+      </section>
+      <section>
+        <h3>Средний спектр, кГц</h3>
+        <canvas id="avg"></canvas>
+      </section>
+      <section>
+        <h3>Файл</h3>
+        <dl id="info"></dl>
+      </section>
+      <section class="keys">
+        <h3>Управление</h3>
+        <p>Колесо — масштаб. Shift + колесо — только время, Alt + колесо — только частоты. Перетаскивание — сдвиг. Двойной клик — сбросить.</p>
+      </section>
+    </aside>
+  </main>
+
+  <footer><span id="status">Готов к работе</span></footer>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
