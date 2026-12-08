@@ -86,3 +86,13 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 10px; }
 .settings label { justify-content: space-between; color: var(--text); }
 .settings select { min-width: 150px; }
 #settingsDialog .actions { margin-top: 4px; }
+
+#exportDialog { width: 92vw; max-width: 540px; max-height: 92vh; overflow: auto; }
+#exportDialog h3 { margin: 0 0 10px; color: var(--text); font-size: 15px; }
+#exPreview { width: 100%; display: block; margin-bottom: 14px; border: 1px solid var(--line); border-radius: 6px; }
+.settings label.check { justify-content: flex-start; gap: 8px; }
+.settings input[type="text"] {
+  font: inherit; color: var(--text); background: #20262b; min-width: 150px; width: 55%;
+  border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px;
+}
+.settings input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; }

@@ -5,13 +5,14 @@ import { SpectrogramView, drawAverage } from './render.js';
 import { t, fmtNum, initLang, setLang, applyStatic } from './i18n.js';
 import { GROUPS, INSTRUMENTS, findInstrument, instName, guessInstrument } from './instruments.js';
 import { spectrumStats, evaluateProfile } from './profile.js';
+import { renderExport, parseMarks } from './exporter.js';
 
 const $ = (id) => document.getElementById(id);
 const el = {
   open: $('open'), file: $('file'), fft: $('fft'), floor: $('floor'), channel: $('channel'),
   material: $('material'), lang: $('lang'), reset: $('reset'), status: $('status'), hover: $('hover'),
   info: $('info'), verdict: $('verdict'), hint: $('hint'), avg: $('avg'), progress: $('progress'),
-  canvas: $('spec'), install: $('install'), settings: $('settings'), settingsDialog: $('settingsDialog'),
+  canvas: $('spec'), exportBtn: $('exportBtn'), exportDialog: $('exportDialog'), exPreview: $('exPreview'), exRegion: $('exRegion'), exSize: $('exSize'), exTheme: $('exTheme'), exFormat: $('exFormat'), exColorbar: $('exColorbar'), exGrid: $('exGrid'), exAxes: $('exAxes'), exCutoff: $('exCutoff'), exTitle: $('exTitle'), exInfo: $('exInfo'), exMarks: $('exMarks'), exDownload: $('exDownload'), install: $('install'), settings: $('settings'), settingsDialog: $('settingsDialog'),
   instGroup: $('instGroup'), instType: $('instType'), bands: $('bands'), profileText: $('profileText'), tips: $('tips'), dialog: $('confirm'), confirmText: $('confirmText'),
 };
 
@@ -77,6 +78,7 @@ async function recompute() {
   stats = spectrumStats(spec);
   analysis = analyze(spec, { material: el.material.value, name: audio.name });
   view.setData(spec, analysis);
+  el.exportBtn.disabled = false;
   redrawAverage();
   showInfo();
   setStatus('status.done');
@@ -212,6 +214,7 @@ async function loadFile(file) {
 
 function applyLang() {
   applyStatic();
+  el.exMarks.placeholder = t('export.marks.ph');
   const keep = currentInstrument()?.id || null;
   fillGroups();
   setInstrument(keep);
@@ -228,6 +231,47 @@ function applyLang() {
   }
   view.draw();
 }
+
+// ---- Экспорт картинки ----
+const exportOptions = () => ({
+  region: el.exRegion.value, theme: el.exTheme.value,
+  colorbar: el.exColorbar.checked, grid: el.exGrid.checked, axes: el.exAxes.checked,
+  cutoff: el.exCutoff.checked, title: el.exTitle.checked, info: el.exInfo.checked,
+  marks: parseMarks(el.exMarks.value),
+});
+function exportSize() {
+  if (el.exSize.value === 'screen') {
+    const r = el.canvas.getBoundingClientRect();
+    return [Math.max(400, Math.round(r.width * 2)), Math.max(300, Math.round(r.height * 2))];
+  }
+  return el.exSize.value.split('x').map(Number);
+}
+const exportData = () => ({ spec: view.spec, img: view.img, analysis, floorDb: view.floorDb, view: view.view, name: audio.name });
+function renderPreview() {
+  if (!view.spec) return;
+  const [W, H] = exportSize();
+  renderExport(el.exPreview, exportData(), exportOptions(), 640, Math.round((640 * H) / W));
+}
+el.exportBtn.addEventListener('click', () => { renderPreview(); el.exportDialog.showModal(); });
+el.exportDialog.addEventListener('input', renderPreview);
+el.exDownload.addEventListener('click', () => {
+  const [W, H] = exportSize();
+  const c = document.createElement('canvas');
+  try {
+    renderExport(c, exportData(), exportOptions(), W, H);
+  } catch (e) { console.error(e); setStatus('err.export'); return; }
+  const jpeg = el.exFormat.value === 'jpeg';
+  c.toBlob((blob) => {
+    if (!blob) { setStatus('err.export'); return; }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${audio.name.replace(/\.[^.]+$/, '')}-spectrogram.${jpeg ? 'jpg' : 'png'}`;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  }, jpeg ? 'image/jpeg' : 'image/png', 0.92);
+});
 
 el.settings.addEventListener('click', () => el.settingsDialog.showModal());
 el.open.addEventListener('click', () => el.file.click());

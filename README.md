@@ -31,6 +31,7 @@ Android Chrome: меню → «Установить приложение». iPho
 - `src/i18n.js` — переводы (ru, uk, en)
 - `src/instruments.js` — каталог инструментов (worship-мультитреки), предвыбор по имени файла
 - `src/profile.js` — энергия по зонам, главный пик, сравнение с профилем инструмента
+- `src/exporter.js` — экспорт спектрограммы в PNG/JPEG с параметрами
 - `src/render.js` — отрисовка спектрограммы, осей, графика среднего спектра
 - `src/main.js` — интерфейс
 - `sw.js`, `manifest.webmanifest`, `icons/` — PWA

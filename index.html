@@ -15,6 +15,7 @@
     <button id="open" class="primary" data-i18n="btn.open"></button>
     <input id="file" type="file" accept="audio/*,.flac,.m4a,.opus,.ogg,.wav,.mp3" hidden>
     <button id="reset" data-i18n="btn.reset"></button>
+    <button id="exportBtn" data-i18n="btn.export" disabled></button>
     <button id="settings" data-i18n="btn.settings"></button>
     <progress id="progress" max="1" value="0" hidden></progress>
     <span id="hover" class="hover"></span>
@@ -97,6 +98,34 @@
       <div class="actions">
         <button type="button" id="install" data-i18n="btn.install" hidden></button>
         <button value="close" class="primary" data-i18n="btn.close"></button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="exportDialog">
+    <form method="dialog" class="export">
+      <h3 data-i18n="export.title"></h3>
+      <canvas id="exPreview"></canvas>
+      <div class="settings">
+      <label><span data-i18n="export.region"></span>
+        <select id="exRegion"><option value="full" data-i18n="export.region.full"></option><option value="view" data-i18n="export.region.view"></option></select></label>
+      <label><span data-i18n="export.size"></span>
+        <select id="exSize"><option value="screen" data-i18n="export.size.screen"></option><option value="1280x720">1280×720</option><option value="1920x1080" selected>1920×1080</option><option value="2560x1440">2560×1440</option><option value="3840x2160">3840×2160</option></select></label>
+      <label><span data-i18n="export.theme"></span>
+        <select id="exTheme"><option value="dark" data-i18n="export.theme.dark"></option><option value="light" data-i18n="export.theme.light"></option></select></label>
+      <label><span data-i18n="export.format"></span>
+        <select id="exFormat"><option value="png">PNG</option><option value="jpeg">JPEG</option></select></label>
+      <label class="check"><input type="checkbox" id="exColorbar" checked><span data-i18n="export.opt.colorbar"></span></label>
+      <label class="check"><input type="checkbox" id="exGrid" checked><span data-i18n="export.opt.grid"></span></label>
+      <label class="check"><input type="checkbox" id="exAxes" checked><span data-i18n="export.opt.axes"></span></label>
+      <label class="check"><input type="checkbox" id="exCutoff" checked><span data-i18n="export.opt.cutoff"></span></label>
+      <label class="check"><input type="checkbox" id="exTitle" checked><span data-i18n="export.opt.title"></span></label>
+      <label class="check"><input type="checkbox" id="exInfo" checked><span data-i18n="export.opt.info"></span></label>
+      <label><span data-i18n="export.marks"></span>
+        <input type="text" id="exMarks" inputmode="decimal" autocomplete="off"></label>
+      </div>
+      <div class="actions">
+        <button value="close" data-i18n="btn.close"></button>
+        <button type="button" id="exDownload" class="primary" data-i18n="export.download"></button>
       </div>
     </form>
   </dialog>

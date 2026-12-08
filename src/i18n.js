@@ -2,6 +2,13 @@
 
 const D = {
   ru: {
+    'btn.export': 'Экспорт', 'export.title': 'Экспорт спектрограммы', 'export.region': 'Область',
+    'export.region.full': 'Весь трек', 'export.region.view': 'Текущий вид', 'export.size': 'Размер',
+    'export.size.screen': 'Как на экране', 'export.theme': 'Тема', 'export.theme.dark': 'Тёмная', 'export.theme.light': 'Светлая',
+    'export.format': 'Формат', 'export.opt.colorbar': 'Шкала уровня (дБ)', 'export.opt.grid': 'Сетка',
+    'export.opt.axes': 'Оси и подписи', 'export.opt.cutoff': 'Линия среза', 'export.opt.title': 'Название файла',
+    'export.opt.info': 'Параметры анализа', 'export.marks': 'Метки частот, кГц', 'export.marks.ph': 'например: 10, 15, 16.5',
+    'export.download': 'Скачать', 'err.export': 'Не удалось создать изображение. Попробуйте меньший размер.',
     'btn.settings': 'Настройки', 'btn.close': 'Закрыть',
     'side.instrument': 'Инструмент', 'side.profile': 'Профиль спектра', 'inst.none': 'Не выбран',
     'band.sub': 'Саб', 'band.bass': 'Бас', 'band.lowmid': 'Низ. середина', 'band.mid': 'Середина',
@@ -49,6 +56,13 @@ const D = {
     'verdict.instrument.stem': 'По названию файла похоже на отдельную дорожку или семпл, поэтому вывод о lossy-сжатии по срезу не делается.',
   },
   uk: {
+    'btn.export': 'Експорт', 'export.title': 'Експорт спектрограми', 'export.region': 'Область',
+    'export.region.full': 'Весь трек', 'export.region.view': 'Поточний вигляд', 'export.size': 'Розмір',
+    'export.size.screen': 'Як на екрані', 'export.theme': 'Тема', 'export.theme.dark': 'Темна', 'export.theme.light': 'Світла',
+    'export.format': 'Формат', 'export.opt.colorbar': 'Шкала рівня (дБ)', 'export.opt.grid': 'Сітка',
+    'export.opt.axes': 'Осі та підписи', 'export.opt.cutoff': 'Лінія зрізу', 'export.opt.title': 'Назва файлу',
+    'export.opt.info': 'Параметри аналізу', 'export.marks': 'Мітки частот, кГц', 'export.marks.ph': 'наприклад: 10, 15, 16.5',
+    'export.download': 'Завантажити', 'err.export': 'Не вдалося створити зображення. Спробуйте менший розмір.',
     'btn.settings': 'Налаштування', 'btn.close': 'Закрити',
     'side.instrument': 'Інструмент', 'side.profile': 'Профіль спектра', 'inst.none': 'Не обрано',
     'band.sub': 'Саб', 'band.bass': 'Бас', 'band.lowmid': 'Ниж. середина', 'band.mid': 'Середина',
@@ -96,6 +110,13 @@ const D = {
     'verdict.instrument.stem': 'За назвою файлу схоже на окрему доріжку або семпл, тому висновок про lossy-стиснення за зрізом не робиться.',
   },
   en: {
+    'btn.export': 'Export', 'export.title': 'Export spectrogram', 'export.region': 'Area',
+    'export.region.full': 'Whole track', 'export.region.view': 'Current view', 'export.size': 'Size',
+    'export.size.screen': 'Same as screen', 'export.theme': 'Theme', 'export.theme.dark': 'Dark', 'export.theme.light': 'Light',
+    'export.format': 'Format', 'export.opt.colorbar': 'Level scale (dB)', 'export.opt.grid': 'Grid',
+    'export.opt.axes': 'Axes and labels', 'export.opt.cutoff': 'Cutoff line', 'export.opt.title': 'File name',
+    'export.opt.info': 'Analysis details', 'export.marks': 'Frequency marks, kHz', 'export.marks.ph': 'e.g. 10, 15, 16.5',
+    'export.download': 'Download', 'err.export': 'Could not create the image. Try a smaller size.',
     'btn.settings': 'Settings', 'btn.close': 'Close',
     'side.instrument': 'Instrument', 'side.profile': 'Spectrum profile', 'inst.none': 'Not selected',
     'band.sub': 'Sub', 'band.bass': 'Bass', 'band.lowmid': 'Low mids', 'band.mid': 'Mids',

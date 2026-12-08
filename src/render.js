@@ -28,7 +28,7 @@ function buildLut() {
   return lut;
 }
 const LUT = buildLut();
-const lutCss = (i) => {
+export const lutCss = (i) => {
   const v = LUT[i];
   return `rgb(${v & 255},${(v >> 8) & 255},${(v >> 16) & 255})`;
 };
@@ -36,13 +36,13 @@ const lutCss = (i) => {
 const COLORS = { bg: '#14171a', text: '#9aa4ab', grid: 'rgba(255,255,255,0.07)', accent: '#7fb5ab' };
 const M = { l: 58, r: 74, t: 12, b: 32 };
 
-const fmtTime = (t, step) => {
+export const fmtTime = (t, step) => {
   const m = Math.floor(t / 60);
   const s = t - m * 60;
   const sd = step < 1 ? s.toFixed(step < 0.1 ? 2 : 1).padStart(step < 0.1 ? 5 : 4, '0') : String(Math.round(s)).padStart(2, '0');
   return `${m}:${sd}`;
 };
-const fmtFreq = (hz) => (hz >= 1000 ? `${+(hz / 1000).toFixed(2)}k` : `${Math.round(hz)}`);
+export const fmtFreq = (hz) => (hz >= 1000 ? `${+(hz / 1000).toFixed(2)}k` : `${Math.round(hz)}`);
 
 export class SpectrogramView {
   constructor(canvas, { onHover } = {}) {
