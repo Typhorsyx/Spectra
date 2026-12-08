@@ -81,3 +81,8 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 10px; }
 #tips { margin: 8px 0 0; padding-left: 18px; color: var(--text); }
 #tips li + li { margin-top: 4px; }
 #tips li.note { color: var(--muted); list-style: none; margin-left: -18px; font-size: 12px; }
+
+.settings { display: grid; gap: 12px; min-width: min(300px, 80vw); }
+.settings label { justify-content: space-between; color: var(--text); }
+.settings select { min-width: 150px; }
+#settingsDialog .actions { margin-top: 4px; }

@@ -1,6 +1,6 @@
 // Service worker: кэширует оболочку приложения, чтобы Spectra работала офлайн.
 // При изменении файлов увеличьте номер версии — старый кэш удалится.
-const VERSION = 'spectra-v2';
+const VERSION = 'spectra-v3';
 const FILES = [
   './', 'index.html', 'styles.css', 'manifest.webmanifest',
   'src/main.js', 'src/audio.js', 'src/spectrogram.js', 'src/analysis.js', 'src/fft.js',

@@ -14,44 +14,8 @@
   <header>
     <button id="open" class="primary" data-i18n="btn.open"></button>
     <input id="file" type="file" accept="audio/*,.flac,.m4a,.opus,.ogg,.wav,.mp3" hidden>
-    <label><span data-i18n="label.fft"></span>
-      <select id="fft">
-        <option value="1024">1024</option>
-        <option value="2048" selected>2048</option>
-        <option value="4096">4096</option>
-        <option value="8192">8192</option>
-      </select>
-    </label>
-    <label><span data-i18n="label.channel"></span>
-      <select id="channel">
-        <option value="mix" selected data-i18n="ch.mix"></option>
-        <option value="0" data-i18n="ch.left"></option>
-        <option value="1" data-i18n="ch.right"></option>
-      </select>
-    </label>
-    <label><span data-i18n="label.range"></span>
-      <select id="floor">
-        <option value="-80"></option>
-        <option value="-100" selected></option>
-        <option value="-120"></option>
-      </select>
-    </label>
-    <label><span data-i18n="label.material"></span>
-      <select id="material">
-        <option value="auto" selected data-i18n="mat.auto"></option>
-        <option value="full" data-i18n="mat.full"></option>
-        <option value="instrument" data-i18n="mat.instrument"></option>
-      </select>
-    </label>
     <button id="reset" data-i18n="btn.reset"></button>
-    <button id="install" data-i18n="btn.install" hidden></button>
-    <label><span data-i18n="label.lang"></span>
-      <select id="lang">
-        <option value="ru">Русский</option>
-        <option value="uk">Українська</option>
-        <option value="en">English</option>
-      </select>
-    </label>
+    <button id="settings" data-i18n="btn.settings"></button>
     <progress id="progress" max="1" value="0" hidden></progress>
     <span id="hover" class="hover"></span>
   </header>
@@ -92,6 +56,50 @@
   </main>
 
   <footer><span id="status"></span></footer>
+  <dialog id="settingsDialog">
+    <form method="dialog" class="settings">
+      <label><span data-i18n="label.fft"></span>
+        <select id="fft">
+          <option value="1024">1024</option>
+          <option value="2048" selected>2048</option>
+          <option value="4096">4096</option>
+          <option value="8192">8192</option>
+        </select>
+      </label>
+      <label><span data-i18n="label.channel"></span>
+        <select id="channel">
+          <option value="mix" selected data-i18n="ch.mix"></option>
+          <option value="0" data-i18n="ch.left"></option>
+          <option value="1" data-i18n="ch.right"></option>
+        </select>
+      </label>
+      <label><span data-i18n="label.range"></span>
+        <select id="floor">
+          <option value="-80"></option>
+          <option value="-100" selected></option>
+          <option value="-120"></option>
+        </select>
+      </label>
+      <label><span data-i18n="label.material"></span>
+        <select id="material">
+          <option value="auto" selected data-i18n="mat.auto"></option>
+          <option value="full" data-i18n="mat.full"></option>
+          <option value="instrument" data-i18n="mat.instrument"></option>
+        </select>
+      </label>
+      <label><span data-i18n="label.lang"></span>
+        <select id="lang">
+          <option value="ru">Русский</option>
+          <option value="uk">Українська</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+      <div class="actions">
+        <button type="button" id="install" data-i18n="btn.install" hidden></button>
+        <button value="close" class="primary" data-i18n="btn.close"></button>
+      </div>
+    </form>
+  </dialog>
   <dialog id="confirm">
     <form method="dialog">
       <p id="confirmText"></p>

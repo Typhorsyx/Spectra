@@ -11,7 +11,7 @@ const el = {
   open: $('open'), file: $('file'), fft: $('fft'), floor: $('floor'), channel: $('channel'),
   material: $('material'), lang: $('lang'), reset: $('reset'), status: $('status'), hover: $('hover'),
   info: $('info'), verdict: $('verdict'), hint: $('hint'), avg: $('avg'), progress: $('progress'),
-  canvas: $('spec'), install: $('install'),
+  canvas: $('spec'), install: $('install'), settings: $('settings'), settingsDialog: $('settingsDialog'),
   instGroup: $('instGroup'), instType: $('instType'), bands: $('bands'), profileText: $('profileText'), tips: $('tips'), dialog: $('confirm'), confirmText: $('confirmText'),
 };
 
@@ -229,6 +229,7 @@ function applyLang() {
   view.draw();
 }
 
+el.settings.addEventListener('click', () => el.settingsDialog.showModal());
 el.open.addEventListener('click', () => el.file.click());
 el.file.addEventListener('change', () => { loadFile(el.file.files[0]); el.file.value = ''; });
 el.fft.addEventListener('change', recompute);

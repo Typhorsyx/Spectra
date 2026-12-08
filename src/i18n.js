@@ -2,6 +2,7 @@
 
 const D = {
   ru: {
+    'btn.settings': 'Настройки', 'btn.close': 'Закрыть',
     'side.instrument': 'Инструмент', 'side.profile': 'Профиль спектра', 'inst.none': 'Не выбран',
     'band.sub': 'Саб', 'band.bass': 'Бас', 'band.lowmid': 'Низ. середина', 'band.mid': 'Середина',
     'band.highmid': 'Верх. середина', 'band.presence': 'Присутствие', 'band.air': 'Верха',
@@ -48,6 +49,7 @@ const D = {
     'verdict.instrument.stem': 'По названию файла похоже на отдельную дорожку или семпл, поэтому вывод о lossy-сжатии по срезу не делается.',
   },
   uk: {
+    'btn.settings': 'Налаштування', 'btn.close': 'Закрити',
     'side.instrument': 'Інструмент', 'side.profile': 'Профіль спектра', 'inst.none': 'Не обрано',
     'band.sub': 'Саб', 'band.bass': 'Бас', 'band.lowmid': 'Ниж. середина', 'band.mid': 'Середина',
     'band.highmid': 'Верх. середина', 'band.presence': 'Присутність', 'band.air': 'Верхи',
@@ -94,6 +96,7 @@ const D = {
     'verdict.instrument.stem': 'За назвою файлу схоже на окрему доріжку або семпл, тому висновок про lossy-стиснення за зрізом не робиться.',
   },
   en: {
+    'btn.settings': 'Settings', 'btn.close': 'Close',
     'side.instrument': 'Instrument', 'side.profile': 'Spectrum profile', 'inst.none': 'Not selected',
     'band.sub': 'Sub', 'band.bass': 'Bass', 'band.lowmid': 'Low mids', 'band.mid': 'Mids',
     'band.highmid': 'Upper mids', 'band.presence': 'Presence', 'band.air': 'Air',
