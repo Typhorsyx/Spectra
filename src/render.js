@@ -278,7 +278,7 @@ export class SpectrogramView {
 }
 
 // Средний спектр: небольшой график справа.
-export function drawAverage(canvas, analysis, floorDb) {
+export function drawAverage(canvas, analysis, floorDb, zone = null) {
   const dpr = window.devicePixelRatio || 1;
   const r = canvas.getBoundingClientRect();
   if (r.width === 0) return;
@@ -291,6 +291,12 @@ export function drawAverage(canvas, analysis, floorDb) {
   const l = 34, b = 18, t = 6, rr = 6;
   const w = r.width - l - rr, h = r.height - t - b;
   const nyq = analysis.nyquist;
+  if (zone) {
+    const zx0 = l + (Math.min(zone[0], nyq) / nyq) * w;
+    const zx1 = l + (Math.min(zone[1], nyq) / nyq) * w;
+    ctx.fillStyle = 'rgba(127,181,171,0.14)';
+    ctx.fillRect(zx0, t, Math.max(2, zx1 - zx0), h);
+  }
   ctx.font = '11px system-ui, sans-serif';
   ctx.fillStyle = COLORS.text;
   ctx.strokeStyle = COLORS.grid;

@@ -1,10 +1,10 @@
 // Service worker: кэширует оболочку приложения, чтобы Spectra работала офлайн.
 // При изменении файлов увеличьте номер версии — старый кэш удалится.
-const VERSION = 'spectra-v1';
+const VERSION = 'spectra-v2';
 const FILES = [
   './', 'index.html', 'styles.css', 'manifest.webmanifest',
   'src/main.js', 'src/audio.js', 'src/spectrogram.js', 'src/analysis.js', 'src/fft.js',
-  'src/viewmath.js', 'src/render.js', 'src/i18n.js',
+  'src/viewmath.js', 'src/render.js', 'src/i18n.js', 'src/instruments.js', 'src/profile.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png',
 ];
 

@@ -68,3 +68,16 @@ dialog {
 dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
 dialog p { color: var(--text); margin-bottom: 16px; }
 dialog .actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.row select { flex: 1 1 120px; min-width: 0; }
+.bands { display: grid; gap: 4px; margin-bottom: 10px; }
+.band { display: grid; grid-template-columns: 1fr 70px 38px; align-items: center; gap: 8px; font-size: 12px; }
+.band span.label { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.band .bar { height: 8px; background: #20262b; border-radius: 4px; overflow: hidden; }
+.band .bar i { display: block; height: 100%; background: var(--accent); }
+.band .pct { text-align: right; font-variant-numeric: tabular-nums; }
+.lines { white-space: pre-line; }
+#tips { margin: 8px 0 0; padding-left: 18px; color: var(--text); }
+#tips li + li { margin-top: 4px; }
+#tips li.note { color: var(--muted); list-style: none; margin-left: -18px; font-size: 12px; }
