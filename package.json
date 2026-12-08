@@ -7,6 +7,6 @@
   "scripts": {
     "start": "npx --yes serve .",
     "test": "node --test",
-    "check": "node --check src/fft.js && node --check src/spectrogram.js && node --check src/analysis.js && node --check src/audio.js && node --check src/viewmath.js && node --check src/render.js && node --check src/main.js"
+    "check": "node --check src/fft.js && node --check src/spectrogram.js && node --check src/analysis.js && node --check src/audio.js && node --check src/viewmath.js && node --check src/render.js && node --check src/main.js && node --check src/i18n.js && node --check sw.js"
   }
 }

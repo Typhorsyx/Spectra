@@ -1,4 +1,5 @@
 import { zoomAxis, panAxis, niceStep } from './viewmath.js';
+import { t, fmtNum } from './i18n.js';
 
 // Палитра: чёрный -> синий -> фиолетовый -> красный -> оранжевый -> светло-жёлтый.
 const STOPS = [
@@ -134,21 +135,39 @@ export class SpectrogramView {
       this.zoom(Math.exp(e.deltaY * 0.0016), x, y, e.shiftKey ? 'time' : e.altKey ? 'freq' : 'both');
     }, { passive: false });
 
-    let drag = null;
+    // Один палец / мышь — сдвиг, два пальца — масштаб (по горизонтали — время, по вертикали — частоты).
+    const ptrs = new Map();
+    let last = null;
     c.addEventListener('pointerdown', (e) => {
-      drag = pos(e);
       c.setPointerCapture(e.pointerId);
+      ptrs.set(e.pointerId, pos(e));
+      last = null;
       c.classList.add('dragging');
     });
     c.addEventListener('pointermove', (e) => {
-      const [x, y] = pos(e);
-      if (drag) {
-        this.pan(x - drag[0], y - drag[1]);
-        drag = [x, y];
+      const cur = pos(e);
+      if (!ptrs.has(e.pointerId)) { this.onHover(this.probe(cur[0], cur[1])); return; }
+      const prev = ptrs.get(e.pointerId);
+      ptrs.set(e.pointerId, cur);
+      if (ptrs.size === 1) {
+        this.pan(cur[0] - prev[0], cur[1] - prev[1]);
+        this.onHover(this.probe(cur[0], cur[1]));
+      } else if (ptrs.size === 2) {
+        const [a, b] = [...ptrs.values()];
+        const g = { adx: Math.abs(a[0] - b[0]), ady: Math.abs(a[1] - b[1]), mx: (a[0] + b[0]) / 2, my: (a[1] + b[1]) / 2 };
+        if (last) {
+          if (last.adx > 40 && g.adx > 40) this.zoom(last.adx / g.adx, g.mx, g.my, 'time');
+          if (last.ady > 40 && g.ady > 40) this.zoom(last.ady / g.ady, g.mx, g.my, 'freq');
+          this.pan(g.mx - last.mx, g.my - last.my);
+        }
+        last = g;
       }
-      this.onHover(this.probe(x, y));
     });
-    const end = () => { drag = null; c.classList.remove('dragging'); };
+    const end = (e) => {
+      ptrs.delete(e.pointerId);
+      last = null;
+      if (ptrs.size === 0) c.classList.remove('dragging');
+    };
     c.addEventListener('pointerup', end);
     c.addEventListener('pointercancel', end);
     c.addEventListener('pointerleave', () => this.onHover(null));
@@ -185,7 +204,7 @@ export class SpectrogramView {
     if (!this.spec) {
       ctx.fillStyle = COLORS.text;
       ctx.textAlign = 'center';
-      ctx.fillText('Перетащите аудиофайл сюда или нажмите «Открыть»', r.width / 2, r.height / 2);
+      ctx.fillText(t('canvas.placeholder'), r.width / 2, r.height / 2);
       return;
     }
 
@@ -237,7 +256,7 @@ export class SpectrogramView {
       ctx.fillStyle = COLORS.accent;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'bottom';
-      ctx.fillText(`срез ${(a.cutoffHz / 1000).toFixed(1)} кГц`, p.x + 8, y - 3);
+      ctx.fillText(t(a.material === 'instrument' ? 'canvas.bandwidth' : 'canvas.cutoff', { khz: fmtNum(a.cutoffHz / 1000, 1) }), p.x + 8, y - 3);
     }
 
     // Шкала уровня
@@ -253,7 +272,7 @@ export class SpectrogramView {
     const dStep = niceStep(-lo, p.h / 40);
     for (let db = 0; db >= lo - 1e-6; db -= dStep) {
       const y = p.y + (db / lo) * p.h;
-      ctx.fillText(`${db} дБ`, bx + 16, Math.min(p.y + p.h - 4, Math.max(p.y + 4, y)));
+      ctx.fillText(`${db} ${t('unit.db')}`, bx + 16, Math.min(p.y + p.h - 4, Math.max(p.y + 4, y)));
     }
   }
 }

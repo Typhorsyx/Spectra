@@ -82,3 +82,15 @@ export function pickChannel(channels, which) {
   for (let i = 0; i < n; i++) out[i] /= channels.length;
   return out;
 }
+
+// Грубая оценка памяти после декодирования (float32, с запасом на микс).
+const PCM_FACTOR = { wav: 2, aif: 2, aiff: 2, flac: 4 };
+export function estimatePcmBytes(name, size) {
+  const ext = (name.split('.').pop() || '').toLowerCase();
+  return size * (PCM_FACTOR[ext] ?? 15);
+}
+
+// На телефоне порог ниже: там памяти меньше и вкладку проще «убить».
+export function needsConfirm(pcmBytes, mobile) {
+  return pcmBytes > (mobile ? 200 : 1200) * 1048576;
+}

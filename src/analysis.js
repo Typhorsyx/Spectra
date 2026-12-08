@@ -1,3 +1,5 @@
+import { fmtNum } from './i18n.js';
+
 // Анализ спектра: средний спектр и поиск среза верхних частот.
 
 // Средний по времени спектр в дБ. Тихие кадры (цифровая тишина) пропускаются.
@@ -77,23 +79,44 @@ export function detectCutoff(spec) {
   return { kind, cutoffHz, nyquist, avg: sm, floor, drop };
 }
 
-const fmtK = (hz) => (hz / 1000).toFixed(1).replace('.', ',') + ' кГц';
+// Подсказки по названию файла: отдельная дорожка, семпл или стем, а не целый трек.
+const STEM_HINTS = ['bass', 'drum', 'kick', 'snare', 'vocal', 'vox', 'stem', 'guitar', 'piano', 'synth', 'loop', 'sample',
+  'бас', 'барабан', 'вокал', 'гитар', 'пиан', 'семпл', 'сэмпл', 'інстр', 'инстр'];
 
-// Текстовый вердикт для интерфейса. Подсказки — по косвенным признакам, не гарантия.
+export function nameLooksLikeStem(name = '') {
+  const n = name.toLowerCase();
+  return STEM_HINTS.some((h) => n.includes(h));
+}
+
+// material: 'auto' | 'full' | 'instrument'.
+// У отдельного инструмента узкая полоса — это норма, а не признак lossy.
+export function analyze(spec, { material = 'auto', name = '' } = {}) {
+  const res = detectCutoff(spec);
+  const stem = nameLooksLikeStem(name);
+  let resolved = material;
+  if (material === 'auto') {
+    const limit = stem ? 16000 : 10000;
+    const narrow = res.kind !== 'full' && res.kind !== 'silence' && res.cutoffHz < limit;
+    resolved = narrow ? 'instrument' : 'full';
+  }
+  return { ...res, material: resolved, stem };
+}
+
+// Вердикт в виде ключей перевода: текст собирает интерфейс через t().
 export function describeCutoff(res, sampleRate) {
-  if (res.kind === 'silence') return { level: 'warn', title: 'Сигнал не найден', hint: 'Файл тихий или пустой.' };
-  if (res.kind === 'full') {
-    return { level: 'ok', title: 'Спектр без среза', hint: `Содержимое доходит до ${fmtK(res.cutoffHz)}.` };
+  const khz = res.cutoffHz ? fmtNum(res.cutoffHz / 1000, 1) : '';
+  if (res.kind === 'silence') return { level: 'warn', titleKey: 'verdict.silence.title', hintKey: 'verdict.silence.hint', params: {} };
+  if (res.material === 'instrument') {
+    return { level: 'ok', titleKey: 'verdict.instrument.title', hintKey: res.stem ? 'verdict.instrument.stem' : 'verdict.instrument.hint', params: { khz } };
   }
-  if (res.kind === 'gradual') {
-    return { level: 'ok', title: `Плавный спад около ${fmtK(res.cutoffHz)}`, hint: 'Резкого среза нет — на lossy-кодирование не похоже.' };
-  }
+  if (res.kind === 'full') return { level: 'ok', titleKey: 'verdict.full.title', hintKey: 'verdict.full.hint', params: { khz } };
+  if (res.kind === 'gradual') return { level: 'ok', titleKey: 'verdict.gradual.title', hintKey: 'verdict.gradual.hint', params: { khz } };
   const c = res.cutoffHz / 1000;
-  let hint = 'Похоже на lossy-кодирование или фильтрацию.';
-  if (c < 12) hint = 'Очень низкий срез: низкий битрейт или низкая исходная частота дискретизации.';
-  else if (c >= 15 && c < 17) hint = 'Типично для MP3/AAC около 128 кбит/с.';
-  else if (c >= 17 && c < 19) hint = 'Типично для MP3/AAC около 160–192 кбит/с.';
-  else if (c >= 19 && c < 21) hint = 'Типично для MP3/AAC 256–320 кбит/с.';
-  else if (c >= 21 && sampleRate > 44100) hint = 'Похоже на апсемплинг из 44,1 кГц.';
-  return { level: 'warn', title: `Резкий срез на ${fmtK(res.cutoffHz)}`, hint };
+  let hintKey = 'sharp.generic';
+  if (c < 12) hintKey = 'sharp.low';
+  else if (c >= 15 && c < 17) hintKey = 'sharp.128';
+  else if (c >= 17 && c < 19) hintKey = 'sharp.192';
+  else if (c >= 19 && c < 21) hintKey = 'sharp.320';
+  else if (c >= 21 && sampleRate > 44100) hintKey = 'sharp.up';
+  return { level: 'warn', titleKey: 'verdict.sharp.title', hintKey, params: { khz } };
 }

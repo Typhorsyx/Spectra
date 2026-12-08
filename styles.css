@@ -60,3 +60,11 @@ footer { padding: 6px 14px; border-top: 1px solid var(--line); color: var(--mute
   #spec { height: 55vh; flex: none; }
   aside { width: auto; border-left: 0; border-top: 1px solid var(--line); }
 }
+
+dialog {
+  max-width: 360px; padding: 18px; color: var(--text);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+dialog p { color: var(--text); margin-bottom: 16px; }
+dialog .actions { display: flex; justify-content: flex-end; gap: 10px; }

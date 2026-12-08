@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { sniffSampleRate } from '../src/audio.js';
+import { sniffSampleRate, estimatePcmBytes, needsConfirm } from '../src/audio.js';
 
 const ab = (bytes) => new Uint8Array(bytes).buffer;
 const str = (s) => [...s].map((c) => c.charCodeAt(0));
@@ -23,4 +23,14 @@ test('MP3 44100', () => {
 
 test('неизвестный формат — null', () => {
   assert.equal(sniffSampleRate(ab(new Array(32).fill(7))), null);
+});
+
+test('оценка памяти и порог подтверждения', () => {
+  assert.equal(estimatePcmBytes('a.wav', 100), 200);
+  assert.equal(estimatePcmBytes('a.FLAC', 100), 400);
+  assert.equal(estimatePcmBytes('a.mp3', 100), 1500);
+  const mb = 1048576;
+  assert.equal(needsConfirm(100 * mb, true), false);
+  assert.equal(needsConfirm(300 * mb, true), true);
+  assert.equal(needsConfirm(300 * mb, false), false);
 });

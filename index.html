@@ -4,13 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Spectra</title>
+  <meta name="theme-color" content="#14171a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header>
-    <button id="open" class="primary">Открыть</button>
+    <button id="open" class="primary" data-i18n="btn.open"></button>
     <input id="file" type="file" accept="audio/*,.flac,.m4a,.opus,.ogg,.wav,.mp3" hidden>
-    <label>FFT
+    <label><span data-i18n="label.fft"></span>
       <select id="fft">
         <option value="1024">1024</option>
         <option value="2048" selected>2048</option>
@@ -18,21 +22,36 @@
         <option value="8192">8192</option>
       </select>
     </label>
-    <label>Канал
+    <label><span data-i18n="label.channel"></span>
       <select id="channel">
-        <option value="mix" selected>Микс</option>
-        <option value="0">Левый</option>
-        <option value="1">Правый</option>
+        <option value="mix" selected data-i18n="ch.mix"></option>
+        <option value="0" data-i18n="ch.left"></option>
+        <option value="1" data-i18n="ch.right"></option>
       </select>
     </label>
-    <label>Диапазон
+    <label><span data-i18n="label.range"></span>
       <select id="floor">
-        <option value="-80">80 дБ</option>
-        <option value="-100" selected>100 дБ</option>
-        <option value="-120">120 дБ</option>
+        <option value="-80"></option>
+        <option value="-100" selected></option>
+        <option value="-120"></option>
       </select>
     </label>
-    <button id="reset">Сбросить масштаб</button>
+    <label><span data-i18n="label.material"></span>
+      <select id="material">
+        <option value="auto" selected data-i18n="mat.auto"></option>
+        <option value="full" data-i18n="mat.full"></option>
+        <option value="instrument" data-i18n="mat.instrument"></option>
+      </select>
+    </label>
+    <button id="reset" data-i18n="btn.reset"></button>
+    <button id="install" data-i18n="btn.install" hidden></button>
+    <label><span data-i18n="label.lang"></span>
+      <select id="lang">
+        <option value="ru">Русский</option>
+        <option value="uk">Українська</option>
+        <option value="en">English</option>
+      </select>
+    </label>
     <progress id="progress" max="1" value="0" hidden></progress>
     <span id="hover" class="hover"></span>
   </header>
@@ -41,25 +60,34 @@
     <canvas id="spec"></canvas>
     <aside>
       <section>
-        <h2 id="verdict" data-level="">Файл не загружен</h2>
-        <p id="hint">Здесь появится вывод о срезе частот.</p>
+        <h2 id="verdict" data-level=""></h2>
+        <p id="hint"></p>
       </section>
       <section>
-        <h3>Средний спектр, кГц</h3>
+        <h3 data-i18n="side.avg"></h3>
         <canvas id="avg"></canvas>
       </section>
       <section>
-        <h3>Файл</h3>
+        <h3 data-i18n="side.file"></h3>
         <dl id="info"></dl>
       </section>
       <section class="keys">
-        <h3>Управление</h3>
-        <p>Колесо — масштаб. Shift + колесо — только время, Alt + колесо — только частоты. Перетаскивание — сдвиг. Двойной клик — сбросить.</p>
+        <h3 data-i18n="side.controls"></h3>
+        <p data-i18n="controls.text"></p>
       </section>
     </aside>
   </main>
 
-  <footer><span id="status">Готов к работе</span></footer>
+  <footer><span id="status"></span></footer>
+  <dialog id="confirm">
+    <form method="dialog">
+      <p id="confirmText"></p>
+      <div class="actions">
+        <button value="cancel" data-i18n="confirm.cancel"></button>
+        <button value="ok" class="primary" data-i18n="confirm.ok"></button>
+      </div>
+    </form>
+  </dialog>
   <script type="module" src="src/main.js"></script>
 </body>
 </html>
